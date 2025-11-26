@@ -52,6 +52,31 @@ series:
       return Object.keys(entity.attributes).map(k => {
         return [new Date(k).getTime(), entity.attributes[k]];
       });
+card_mod:
+style:
+  .: |
+    .apexcharts-tooltip, .apexcharts-xaxistooltip {
+      border: 0 !important;
+      border-radius: 4px !important;
+      box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
+    }
+    .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
+      opacity: 1 !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
+      font-family: var(--ha-font-family-body) !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-title {
+      padding: 10px 10px 0px 10px !important;
+      background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
+      border-bottom: 0 !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-series-group {
+      padding-bottom: 10px !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-y-group {
+      padding: 0 !important;
+    }
   ```
 </details>
 
@@ -103,6 +128,30 @@ series:
       return Object.keys(entity.attributes).map(k => {
         return [new Date(k).getTime(), entity.attributes[k]];
       });
-
+card_mod:
+style:
+  .: |
+    .apexcharts-tooltip, .apexcharts-xaxistooltip {
+      border: 0 !important;
+      border-radius: 4px !important;
+      box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
+    }
+    .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
+      opacity: 1 !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
+      font-family: var(--ha-font-family-body) !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-title {
+      padding: 10px 10px 0px 10px !important;
+      background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
+      border-bottom: 0 !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-series-group {
+      padding-bottom: 10px !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-y-group {
+      padding: 0 !important;
+    }
   ```
 </details>
