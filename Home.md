@@ -1,7 +1,7 @@
 Welcome to the Energy Management wiki!
 
-# Cost rate chart
-<img width="497" height="391" alt="ha-energy_showcase_1" src="https://github.com/user-attachments/assets/130f05a9-37a3-4db0-be3d-d374ee4ce8af" />
+# Electricity rate ❘ control chart
+<img width="587" height="461" alt="electricity_rate" src="https://github.com/user-attachments/assets/772b6650-9a4f-4dd1-a0e4-a855b3fc2202" />
 
 **Dependency**: [apexcharts-card](https://github.com/RomRider/apexcharts-card), [card-mod](https://github.com/thomasloven/lovelace-card-mod)
 
@@ -13,15 +13,20 @@ Welcome to the Energy Management wiki!
 type: custom:apexcharts-card
 header:
   show: true
+  title: Electricity rate
   show_states: true
   colorize_states: true
-  standard_format: true
-graph_span: 1d
+  standard_format: false
+graph_span: 48h
 span:
   start: hour
-  offset: "-12h"
+  offset: "-24h"
 now:
   show: true
+color_list:
+  - grey
+  - var(--accent-color)
+  - var(--energy-battery-in-color)
 apex_config:
   grid:
     show: false
@@ -29,6 +34,8 @@ apex_config:
     enabled: true
     shared: true
     followCursor: true
+  legend:
+    show: false
   xaxis:
     axisTicks:
       show: false
@@ -36,97 +43,61 @@ apex_config:
       show: false
     tooltip:
       enabled: false
+yaxis:
+  - id: left
+  - id: right
+    min: 0
+    max: 100
+    opposite: true
+    decimals: 0
 all_series_config:
   type: line
-  stroke_width: 2.5
+  stroke_width: 1.5
+  float_precision: 2
+  show:
+    extremas: true
 series:
   - entity: sensor.energy_management_cost_rate
-    name: Cost rate
-    float_precision: 2
+    name: Rate
+    yaxis_id: left
+    extend_to: false
     show:
-      in_header: raw
+      in_header: false
     group_by:
       func: last
       duration: 1m
-    data_generator: |
-      return Object.keys(entity.attributes).map(k => {
+    data_generator: >
+      let r = 1000 * 60 * 15; let n = new Date(Math.floor(Date.now() / r) *
+      r).getTime(); return Object.keys(entity.attributes).filter(k => new
+      Date(k).getTime() >= n).map(k => {
         return [new Date(k).getTime(), entity.attributes[k]];
       });
-card_mod:
-style:
-  .: |
-    .apexcharts-tooltip, .apexcharts-xaxistooltip {
-      border: 0 !important;
-      border-radius: 4px !important;
-      box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
-    }
-    .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
-      opacity: 1 !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
-      font-family: var(--ha-font-family-body) !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-title {
-      padding: 10px 10px 0px 10px !important;
-      background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
-      border-bottom: 0 !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-series-group {
-      padding-bottom: 10px !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-y-group {
-      padding: 0 !important;
-    }
-  ```
-</details>
-
-# Battery forecast ❘ control chart
-<img width="496" height="391" alt="ha-energy_showcase_2" src="https://github.com/user-attachments/assets/48b8000c-5929-4198-bc3c-2f90acba29d0" />
-
-**Dependency**: [apexcharts-card](https://github.com/RomRider/apexcharts-card), [card-mod](https://github.com/thomasloven/lovelace-card-mod)
-
-<details>
-  <summary>Code</summary>
-
-  _Change entities in following snippet accordingly (if needed)_ 😉
-  ```
-type: custom:apexcharts-card
-header:
-  show: true
-  show_states: true
-  colorize_states: true
-  standard_format: true
-graph_span: 12h
-span:
-  start: hour
-apex_config:
-  grid:
-    show: false
-  tooltip:
-    enabled: true
-    shared: true
-    followCursor: true
-  xaxis:
-    axisTicks:
-      show: false
-    axisBorder:
-      show: false
-    tooltip:
-      enabled: false
-all_series_config:
-  type: line
-  stroke_width: 2.5
-series:
-  - entity: sensor.energy_management_battery
-    name: Battery - forecast ❘ control
+  - entity: sensor.energy_management_cost_rate
+    name: Rate
+    yaxis_id: left
+    extend_to: now
     show:
       in_header: raw
+      name_in_header: false
+    group_by:
+      func: last
+      duration: 1m
+  - entity: sensor.energy_management_battery
+    name: Control ❘ optimization
+    yaxis_id: right
+    stroke_width: 1
+    show:
+      in_header: raw
+      name_in_header: false
+      extremas: false
     group_by:
       func: last
       duration: 1m
     data_generator: |
+      let n = Date.now();
       return Object.keys(entity.attributes).map(k => {
-        return [new Date(k).getTime(), entity.attributes[k]];
+        let t = new Date(k).getTime();
+        return [t < n ? n : t, entity.attributes[k]];
       });
 card_mod:
 style:
