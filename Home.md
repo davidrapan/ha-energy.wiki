@@ -147,7 +147,8 @@ apex_config:
   chart:
     height: 176px
   grid:
-    show: false
+    #show: false
+    borderColor: "rgba(0,0,0,0)"
   xaxis:
     tooltip:
       enabled: false
