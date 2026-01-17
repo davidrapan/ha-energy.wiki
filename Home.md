@@ -6,10 +6,10 @@ Welcome to the Energy Management wiki!
 **Dependency**: [apexcharts-card](https://github.com/RomRider/apexcharts-card), [card-mod](https://github.com/thomasloven/lovelace-card-mod)
 
 <details>
-  <summary>Code</summary>
+<summary>Code</summary>
 
-  _Change entities in following snippet accordingly (if needed)_ 😉
-  ```
+_Change entities in following snippet accordingly (if needed)_ 😉
+```
 type: custom:apexcharts-card
 header:
   show: true
@@ -100,31 +100,31 @@ series:
         return [t < n ? n : t, entity.attributes[k]];
       });
 card_mod:
-style:
-  .: |
-    .apexcharts-tooltip, .apexcharts-xaxistooltip {
-      border: 0 !important;
-      border-radius: 4px !important;
-      box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
-    }
-    .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
-      opacity: 1 !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
-      font-family: var(--ha-font-family-body) !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-title {
-      padding: 10px 10px 0px 10px !important;
-      background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
-      border-bottom: 0 !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-series-group {
-      padding-bottom: 10px !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-y-group {
-      padding: 0 !important;
-    }
-  ```
+  style:
+    .: |
+      .apexcharts-tooltip, .apexcharts-xaxistooltip {
+        border: 0 !important;
+        border-radius: 4px !important;
+        box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
+      }
+      .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
+        opacity: 1 !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
+        font-family: var(--ha-font-family-body) !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-title {
+        padding: 10px 10px 0px 10px !important;
+        background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
+        border-bottom: 0 !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-series-group {
+        padding-bottom: 10px !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-y-group {
+        padding: 0 !important;
+      }
+```
 </details>
 
 # Electricity costs
@@ -133,10 +133,10 @@ style:
 **Dependency**: [apexcharts-card](https://github.com/RomRider/apexcharts-card), [card-mod](https://github.com/thomasloven/lovelace-card-mod)
 
 <details>
-  <summary>Code</summary>
+<summary>Code</summary>
 
-  _Change entities in following snippet accordingly (if needed)_ 😉
-  ```
+_Change entities in following snippet accordingly (if needed)_ 😉
+```
 type: custom:apexcharts-card
 header:
   show: true
@@ -185,29 +185,29 @@ series:
       func: last
       duration: 1d
 card_mod:
-style:
-  .: |
-    .apexcharts-tooltip, .apexcharts-xaxistooltip {
-      border: 0 !important;
-      border-radius: 4px !important;
-      box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
-    }
-    .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
-      opacity: 1 !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
-      font-family: var(--ha-font-family-body) !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-title {
-      padding: 10px 10px 0px 10px !important;
-      background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
-      border-bottom: 0 !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-series-group {
-      padding-bottom: 10px !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-y-group {
-      padding: 0 !important;
-    }
-  ```
+  style:
+    .: |
+      .apexcharts-tooltip, .apexcharts-xaxistooltip {
+        border: 0 !important;
+        border-radius: 4px !important;
+        box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
+      }
+      .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
+        opacity: 1 !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
+        font-family: var(--ha-font-family-body) !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-title {
+        padding: 10px 10px 0px 10px !important;
+        background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
+        border-bottom: 0 !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-series-group {
+        padding-bottom: 10px !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-y-group {
+        padding: 0 !important;
+      }
+```
 </details>
