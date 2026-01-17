@@ -1,6 +1,6 @@
 Welcome to the Energy Management wiki!
 
-# Electricity rate ❘ control chart
+# Electricity rate ❘ control
 <img width="587" height="461" alt="electricity_rate" src="https://github.com/user-attachments/assets/772b6650-9a4f-4dd1-a0e4-a855b3fc2202" />
 
 **Dependency**: [apexcharts-card](https://github.com/RomRider/apexcharts-card), [card-mod](https://github.com/thomasloven/lovelace-card-mod)
@@ -99,6 +99,90 @@ series:
         let t = new Date(k).getTime();
         return [t < n ? n : t, entity.attributes[k]];
       });
+card_mod:
+style:
+  .: |
+    .apexcharts-tooltip, .apexcharts-xaxistooltip {
+      border: 0 !important;
+      border-radius: 4px !important;
+      box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
+    }
+    .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
+      opacity: 1 !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
+      font-family: var(--ha-font-family-body) !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-title {
+      padding: 10px 10px 0px 10px !important;
+      background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
+      border-bottom: 0 !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-series-group {
+      padding-bottom: 10px !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-y-group {
+      padding: 0 !important;
+    }
+  ```
+</details>
+
+# Electricity costs
+<img width="587" height="286" alt="electricity_costs" src="https://github.com/user-attachments/assets/1b817452-719b-4ad7-891d-456af6f644ba" />
+
+**Dependency**: [apexcharts-card](https://github.com/RomRider/apexcharts-card), [card-mod](https://github.com/thomasloven/lovelace-card-mod)
+
+<details>
+  <summary>Code</summary>
+
+  _Change entities in following snippet accordingly (if needed)_ 😉
+  ```
+type: custom:apexcharts-card
+header:
+  show: true
+  title: Electricity costs
+  standard_format: false
+  floating: false
+apex_config:
+  chart:
+    height: 176px
+  grid:
+    show: false
+  xaxis:
+    tooltip:
+      enabled: false
+  legend:
+    show: false
+graph_span: 7d
+span:
+  end: day
+yaxis:
+  - id: cost
+    show: true
+  - id: rate
+    show: true
+    opposite: true
+series:
+  - entity: sensor.energy_management_cost_today
+    type: column
+    yaxis_id: cost
+    name: Cost
+    color: var(--accent-color)
+    group_by:
+      func: last
+      duration: 1d
+    show:
+      datalabels: true
+  - entity: sensor.energy_management_cost_rate_today
+    yaxis_id: rate
+    name: Rate
+    extend_to: false
+    stroke_width: 2
+    stroke_dash: 5
+    color: gray
+    group_by:
+      func: last
+      duration: 1d
 card_mod:
 style:
   .: |
